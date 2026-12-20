@@ -65,8 +65,7 @@ with st.form("student_form"):
             options=["Computer Science", "Engineering", "Business", "Biology", "Psychology", "Arts", "Economics", "Mathematics"]
         )
        has_tuition_debt = st.selectbox("Does the student have tuition debt?", ["No", "Yes"])
-tuition_debt = 1 if has_tuition_debt == "Yes" else 0
-        financial_aid_usd_k = st.number_input("Financial Aid (USD in thousands)", min_value=0.0, max_value=100.0, value=5.0, step=0.5)
+
 
     submitted = st.form_submit_button("Predict Dropout Risk", type="primary", use_container_width=True)
 
@@ -83,7 +82,6 @@ if submitted:
         "stress_index": stress_index,
         "gender": gender,
         "program": program,
-        "tuition_debt": tuition_debt / 1000,
         "financial_aid_usd_k": financial_aid_usd_k,
     }
 
