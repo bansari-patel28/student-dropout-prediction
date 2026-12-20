@@ -90,7 +90,7 @@ if submitted:
     input_df = pd.DataFrame([input_data])
 
     # Align input columns with what the saved ColumnTransformer expects
-    preprocessor = model.named_steps["preprocessor"]
+    preprocessor = loaded_pipeline.named_steps["preprocessor"]
     expected_cols = []
     for name, trans, cols in preprocessor.transformers_:
         if cols != "drop" and cols != "remainder":
@@ -100,7 +100,7 @@ if submitted:
     if missing_cols:
         st.warning(f"Your model also expects these columns: `{missing_cols}`. Add them to `input_data` in `app.py` for exact predictions.")
     else:
-        prob = model.predict_proba(input_df[expected_cols])[:, 1][0]
+        prob = loaded_pipeline.predict_proba(input_df[expected_cols])[:, 1][0]
         is_at_risk = prob >= threshold
 
         st.divider()
