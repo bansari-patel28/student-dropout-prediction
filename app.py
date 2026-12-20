@@ -84,6 +84,14 @@ if submitted:
         "program": program,
         "tuition_debt": tuition_debt,
         "financial_aid_usd_k": financial_aid_usd_k,
+        "age_at_enrollment": 20,
+         "international": 0,
+         "first_generation": 0,
+         "scholarship": 0,
+         "admission_score": 70.0,
+         "ai_tool_hours_week": 5.0,
+         "commute_km": 10.0,
+         "sem1_credits_passed_pct": 80.0,
     }
 
     input_df = pd.DataFrame([input_data])
