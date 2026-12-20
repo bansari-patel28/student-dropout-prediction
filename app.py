@@ -83,7 +83,7 @@ if submitted:
         "stress_index": stress_index,
         "gender": gender,
         "program": program,
-        "tuition_debt": tuition_debt,
+        "tuition_debt": tuition_debt / 1000,
         "financial_aid_usd_k": financial_aid_usd_k,
     }
 
